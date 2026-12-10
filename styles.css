@@ -6,16 +6,20 @@
   --wine-raised:#8a3c4e;
   --wine-hover:#642234;
   --cream:#f7f3ec;
-  --sage:#dce5d5;
-  --sage-soft:#eaf0e4;
-  --sage-hover:#cfdcc7;
-  --sage-ink:#53644b;
+  --champagne:#e7d5bd;
+  --champagne-soft:#f2e8da;
+  --champagne-hover:#ddc8ad;
+  --champagne-ink:#695039;
+  --sage:var(--champagne);
+  --sage-soft:var(--champagne-soft);
+  --sage-hover:var(--champagne-hover);
+  --sage-ink:var(--champagne-ink);
   --ink:#34272a;
-  --muted:#6e615b;
+  --muted:#62544c;
   --on-wine:#fffaf4;
   --on-wine-muted:#ddd1c7;
-  --line:#cbd2c4;
-  --control-line:#718268;
+  --line:#d4c3ae;
+  --control-line:#92765c;
   --forest:var(--wine);
   --deep:var(--wine-deep);
   --paper:var(--cream);
@@ -33,7 +37,7 @@
 
 .inline-arrow{display:inline-block;vertical-align:middle;width:1em;height:1em;flex-shrink:0}
 
-/* Wine, sage and cream: foreground and focus treatments on light/dark surfaces. */
+/* Wine, champagne and cream: foreground and focus treatments on light/dark surfaces. */
 h1,h2,.brand{color:var(--wine)}
 .expertise h2,.calculator-heading h2,.home-tool-strip h2{color:var(--paper)}
 .journey-steps h3,.identity-grid h3,.steps h3,.form-heading h3,.contact-form h3{color:var(--wine)}

@@ -86,7 +86,8 @@ Voor deze toevoeging zijn 19 financiële tests en 15 headless-browsercontroles g
 | `financiele-planning.html` | Samenhang tussen vermogen, pensioen en buffer |
 | `duurzaam-beleggen.html` | Duurzame voorkeuren, criteria en beperkingen |
 | `werkwijze.html` | Kennismaken, inventariseren, voorstel en evaluatie |
-| `over-ons.html` | Nils de Goede en Jelle Koenes als duurzaam adviseurs |
+| `klantreis.html` | Acht beknopte stappen van oriëntatie tot nazorg en afronding |
+| `over-ons.html` | Missie, visie, positionering en de profielen van Nils de Goede en Jelle Koenes |
 | `onze-visie.html` | Visie op vermogen en persoonlijke doelen |
 | `kosten-en-voorwaarden.html` | Vergoeding, bijkomende kosten en voorwaarden |
 | `veelgestelde-vragen.html` | Algemene vragen en antwoorden |
@@ -97,3 +98,12 @@ Voor deze toevoeging zijn 19 financiële tests en 15 headless-browsercontroles g
 De persoonlijke profielen op ‘Over ons’ zijn overgenomen uit het door de gebruiker aangeleverde document `helder adviseurs.docx`. De eigen stem en ambities blijven behouden. Alleen de schrijfwijze van Helder Advies is gelijkgetrokken. Er zijn geen opleidingen, certificeringen, ervaring of resultaten bij verzonnen. De decoratieve initialen zijn geen portretfoto’s. Het oorspronkelijke document wordt niet als bestand gepubliceerd.
 
 Voorheen gedeelde homepage-links naar `#visie`, `#expertise`, `#werkwijze`, `#over-ons` en `#contact` verwijzen met JavaScript door naar de bijbehorende pagina. De gewone navigatie werkt ook zonder JavaScript. De bestaande box 3-rekenmethode, bronnen en download blijven beschikbaar.
+
+
+## Klantreis en organisatie-identiteit
+
+De pagina `klantreis.html` vat de door de gebruiker aangeleverde customer journey samen in acht stappen. De pagina is vanuit het desktopmenu, het mobiele menu, de footer en de pagina Onze aanpak bereikbaar. Zij gaat over vermogensbeheer voor 55-plussers vanaf €75.000. De bron beschrijft een ontworpen klantreis voor een fictief onderwijsconcept. Reactietermijnen, rapportagesystemen en beveiligde portalen uit de voorstellen worden niet als reeds gerealiseerde functionaliteit gepresenteerd. Er zijn geen klantinterviews of prestaties bij verzonnen.
+
+Onder `over-ons.html#missie-visie-positionering` staan de missie, visie en positionering uit het tweede aangeleverde document. Die beschrijven een bredere ontwikkelrichting met hypotheek- en beleggingsadvies, een focus op pensionering, energiebesparing, hernieuwbare energie en minder uitstoot. De afbakening tot vermogensbeheer geldt voor de klantreis; de bredere combinatie staat als ontwikkelrichting op Over ons. SDG 7 en SDG 13 worden als richtinggevend gepresenteerd, niet als keurmerk. Alle negen bestaande persoonlijke profielparagrafen zijn behouden. De oorspronkelijke documenten worden niet als downloads gepubliceerd.
+
+De toevoeging is gecontroleerd met zeven browsercontrolegroepen, zonder resterende fouten: alle veertien pagina’s laden, de nieuwe inhoud en verwijzingen kloppen, de bestaande profielen zijn behouden en de box 3-rekentool werkt nog. De header en nieuwe pagina’s zijn gecontroleerd op 320, 375, 768, 850, 900, 1024 en 1440 pixels. Een breedteprobleem van de bestaande natuurfoto op 320 pixels is verholpen en opnieuw getest.

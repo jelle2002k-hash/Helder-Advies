@@ -1,21 +1,68 @@
 'use strict';
-const menuButton = document.querySelector('.menu-toggle');
-const mobileMenu = document.querySelector('#mobile-menu');
-function closeMenu(){menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Menu openen');mobileMenu.hidden=true;}
-menuButton.addEventListener('click',()=>{const expanded=menuButton.getAttribute('aria-expanded')==='true';menuButton.setAttribute('aria-expanded',String(!expanded));menuButton.setAttribute('aria-label',expanded?'Menu openen':'Menu sluiten');mobileMenu.hidden=expanded;});
-mobileMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){const hadMenuFocus=mobileMenu.contains(document.activeElement);closeMenu();if(hadMenuFocus)menuButton.focus();}});
-window.matchMedia('(min-width: 641px)').addEventListener('change',event=>{if(event.matches)closeMenu();});
-const services={
- vermogen:{kicker:'EEN PLAN VOOR UW VERMOGEN',title:'Uw vermogen verdient\neen persoonlijke aanpak.',description:'Samen bepalen we welke koers past bij uw doelen, beleggingshorizon en de risico’s die u kunt en wilt dragen. Met aandacht voor uw totale financiële situatie.',detail:'Vermogensbeheer vanaf €75.000',link:'Bespreek uw mogelijkheden'},
- planning:{kicker:'OVERZICHT GEEFT RUST',title:'Uw leven als vertrekpunt.\nUw toekomst in beeld.',description:'Uw vermogen, pensioen, hypotheek en financiële buffer hangen met elkaar samen. We bekijken het complete plaatje en bespreken wat uw plannen betekenen voor uw financiële keuzes.',detail:'Van uw situatie vandaag naar uw wensen voor later',link:'Breng uw toekomst in kaart'},
- duurzaam:{kicker:'BELEGGEN MET OOG VOOR UW WAARDEN',title:'Een koers die ook\nbij uw waarden past.',description:'Wat vindt u belangrijk als het om duurzaamheid gaat? We bespreken uw voorkeuren en de mogelijkheden, met heldere uitleg over de gebruikte criteria, afwegingen en beperkingen.',detail:'Uw voorkeuren, bewust besproken',link:'Bespreek duurzaam beleggen'}
+
+// Keep previously shared homepage section links useful after the move to pages.
+const oldSections = {
+  '#visie': 'onze-visie.html',
+  '#expertise': 'expertise.html',
+  '#werkwijze': 'werkwijze.html',
+  '#over-ons': 'over-ons.html',
+  '#contact': 'contact.html',
 };
-const tabs=Array.from(document.querySelectorAll('.service-tab'));
-function selectService(tab,focus=false){const service=services[tab.dataset.service];tabs.forEach(item=>{const selected=item===tab;item.classList.toggle('active',selected);item.setAttribute('aria-selected',String(selected));item.tabIndex=selected?0:-1;});document.querySelector('#service-kicker').textContent=service.kicker;const title=document.querySelector('#service-title');title.replaceChildren();service.title.split('\n').forEach((line,index)=>{if(index)title.append(document.createElement('br'));title.append(document.createTextNode(line));});document.querySelector('#service-description').textContent=service.description;document.querySelector('#service-detail').textContent=service.detail;const link=document.querySelector('#service-link');link.replaceChildren(document.createTextNode(service.link+' '));const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');const svgArrow=document.createElementNS('http://www.w3.org/2000/svg','svg');svgArrow.setAttribute('viewBox','0 0 16 16');svgArrow.setAttribute('class','inline-arrow');svgArrow.setAttribute('aria-hidden','true');svgArrow.setAttribute('fill','none');const arrowPath=document.createElementNS('http://www.w3.org/2000/svg','path');arrowPath.setAttribute('d','M3 13 13 3M3 3h10v10');arrowPath.setAttribute('stroke','currentColor');arrowPath.setAttribute('stroke-width','1.25');svgArrow.append(arrowPath);arrow.append(svgArrow);link.append(arrow);document.querySelector('#service-panel').setAttribute('aria-labelledby',tab.id);if(focus)tab.focus();}
-tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>selectService(tab));tab.addEventListener('keydown',event=>{let target;if(event.key==='ArrowDown'||event.key==='ArrowRight')target=(index+1)%tabs.length;if(event.key==='ArrowUp'||event.key==='ArrowLeft')target=(index+tabs.length-1)%tabs.length;if(event.key==='Home')target=0;if(event.key==='End')target=tabs.length-1;if(target!==undefined){event.preventDefault();selectService(tabs[target],true);}});});
-document.querySelectorAll('[data-open-dialog]').forEach(button=>button.addEventListener('click',()=>{const dialog=document.getElementById(button.dataset.openDialog);if(!dialog.open)dialog.showModal();}));
-document.querySelectorAll('dialog').forEach(dialog=>{dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog){const bounds=dialog.getBoundingClientRect();if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)dialog.close();}});dialog.querySelectorAll('a[href="#contact"]').forEach(link=>link.addEventListener('click',()=>dialog.close()));});
-const form=document.getElementById('contact-form');
-if(form)form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const name=String(data.get('name')).trim();const email=String(data.get('email')).trim();const topic=String(data.get('topic'));const message=String(data.get('message')).trim();const subject='Kennismaking Helder Advies — '+topic;const body='Beste Helder Advies,\n\nIk maak graag kennis en wil meer weten over '+topic.toLowerCase()+'.\n\n'+(message?message+'\n\n':'')+'Mijn naam: '+name+'\nMijn e-mailadres: '+email+'\n\nMet vriendelijke groet,\n'+name;window.location.href='mailto:info@helderadvies.nl?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);const status=document.getElementById('form-status');status.textContent='Verstuur het concept vanuit uw e-mailprogramma. Verschijnt er geen concept? Stuur uw bericht naar info@helderadvies.nl.';status.hidden=false;});
-document.getElementById('year').textContent=String(new Date().getFullYear());
+if ((window.location.pathname.endsWith('/') || window.location.pathname.endsWith('/index.html')) && oldSections[window.location.hash]) {
+  window.location.replace(new URL(oldSections[window.location.hash], window.location.href).href);
+}
+
+const menuButton = document.querySelector('.menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+function closeMenu() {
+  if (!menuButton || !mobileMenu) return;
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', 'Menu openen');
+  mobileMenu.hidden = true;
+}
+if (menuButton && mobileMenu) {
+  menuButton.addEventListener('click', () => {
+    const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', String(!expanded));
+    menuButton.setAttribute('aria-label', expanded ? 'Menu openen' : 'Menu sluiten');
+    mobileMenu.hidden = expanded;
+  });
+  mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+      const hadFocus = mobileMenu.contains(document.activeElement);
+      closeMenu();
+      if (hadFocus) menuButton.focus();
+    }
+  });
+  window.matchMedia('(min-width: 641px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+}
+
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+  const nameInput = contactForm.elements.namedItem('name');
+  nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
+  contactForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(contactForm);
+    const name = String(data.get('name') || '').trim();
+    nameInput.setCustomValidity(name ? '' : 'Vul uw naam in.');
+    if (!contactForm.reportValidity()) return;
+    const email = String(data.get('email') || '').trim();
+    const topic = String(data.get('topic') || 'Kennismaking');
+    const message = String(data.get('message') || '').trim();
+    const subject = 'Kennismaking Helder Advies — ' + topic;
+    const body = 'Beste Helder Advies,\n\nIk maak graag kennis en wil meer weten over ' + topic.toLowerCase() + '.\n\n'
+      + (message ? message + '\n\n' : '')
+      + 'Mijn naam: ' + name + '\nMijn e-mailadres: ' + email + '\n\nMet vriendelijke groet,\n' + name;
+    window.location.href = 'mailto:info@helderadvies.nl?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    const status = document.getElementById('form-status');
+    status.textContent = 'Verstuur het concept vanuit uw e-mailprogramma. Verschijnt er geen concept? Stuur uw bericht naar info@helderadvies.nl.';
+    status.hidden = false;
+  });
+  const inputs = document.getElementById('contact-inputs');
+  if (inputs) inputs.disabled = false;
+}
+
+const year = document.getElementById('year');
+if (year) year.textContent = String(new Date().getFullYear());

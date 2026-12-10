@@ -13,23 +13,25 @@ Stel onder **Settings → Pages** de bron in op **Deploy from a branch**, branch
 Start vanuit deze map een eenvoudige webserver, bijvoorbeeld:
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 3000
 ```
 
-Open daarna `http://localhost:8000`.
+Open daarna `http://localhost:3000`.
 
 ## Bestanden
 
-- `index.html`: alle pagina-inhoud en toegankelijke navigatie.
+- `index.html`: korte introductie met doorkliklinks naar de aparte pagina’s.
+- `pages.css`: gedeelde vormgeving van de subpagina’s, profielen en paginanavigatie.
 - `styles.css`: responsive vormgeving.
-- `app.js`: mobiel menu, expertise-tabs, tarieven- en privacyvensters en het e-mailformulier.
+- `app.js`: mobiel menu, doorverwijzing van oude homepage-ankers en het e-mailformulier.
 - `assets/`: afbeeldingen, favicon en lokaal gehoste lettertypen.
 
 ## Functionaliteit
 
 - Mobiele navigatie met toetsenbordbediening.
-- Expertise-tabs, veelgestelde vragen en native dialogs.
-- Tarievenvenster met de tarieven van de aangeleverde website.
+- Aparte pagina’s per hoofdonderwerp, met gewone links in het menu, op de homepage en in de footer.
+- Een expertise-overzicht met eigen pagina’s voor vermogensbeheer, financiële planning en duurzaam beleggen.
+- Veelgestelde vragen en kosten op eigen pagina’s.
 - Het contactformulier maakt een `mailto:`-concept in het eigen e-mailprogramma van de bezoeker. Het verstuurt niets automatisch en slaat geen persoonsgegevens op. De bezoeker moet het concept zelf verzenden.
 - Geen trackingcookies of externe analyseprogramma’s; afbeeldingen en lettertypen worden lokaal geladen.
 
@@ -45,7 +47,7 @@ Foto’s: Unsplash, lokaal opgeslagen. Hero: `photo-1473448912268-2022ce9509d8` 
 
 ## Validatie
 
-JavaScript-syntaxis, lokale assets, interne ankers, unieke IDs en ARIA-verwijzingen zijn statisch gecontroleerd. Visuele browsercontrole is niet uitgevoerd in de oorspronkelijke werkomgeving.
+JavaScript-syntaxis, lokale assets, interne ankers, unieke IDs en ARIA-verwijzingen zijn statisch gecontroleerd. De pagina’s worden met headless Chromium gecontroleerd op navigatie, werking en mobiele weergave.
 
 ## Opdracht Beleggen in Box 3
 
@@ -72,3 +74,26 @@ Broncontrole: 25 november 2026. De voorlopige 2026-spaarforfaits, actuele marktr
 De oorspronkelijke opdracht en klantcasus worden niet als bestanden gepubliceerd. Het Moodle-peerfeedbackformulier, twee echte beoordelingen door studenten en inlevering in FeedbackFruits horen bij de uitvoering door de student; deze repository bevat geen verzonnen feedback of indieningsbewijs.
 
 Voor deze toevoeging zijn 19 financiële tests en 15 headless-browsercontroles geslaagd. Browsercontroles omvatten de casus, scenario- en invoerwijzigingen, verlies en tegenbewijs, kostenvalidatie, printen, de Word-download, mobiele navigatie en breedtes van 375, 768 en 1440 pixels. De conclusie is als één A4 gerenderd en visueel gecontroleerd.
+
+
+## Paginastructuur
+
+| Pagina | Inhoud |
+| --- | --- |
+| `index.html` | Korte homepage met introductie en doorkliklinks |
+| `expertise.html` | Overzicht van de drie adviesonderwerpen |
+| `vermogensbeheer.html` | Doelen, horizon, draagkracht en afspraken |
+| `financiele-planning.html` | Samenhang tussen vermogen, pensioen en buffer |
+| `duurzaam-beleggen.html` | Duurzame voorkeuren, criteria en beperkingen |
+| `werkwijze.html` | Kennismaken, inventariseren, voorstel en evaluatie |
+| `over-ons.html` | Nils de Goede en Jelle Koenes als duurzaam adviseurs |
+| `onze-visie.html` | Visie op vermogen en persoonlijke doelen |
+| `kosten-en-voorwaarden.html` | Vergoeding, bijkomende kosten en voorwaarden |
+| `veelgestelde-vragen.html` | Algemene vragen en antwoorden |
+| `contact.html` | E-mail en kennismakingsformulier |
+| `privacy.html` | Uitleg over gegevens en het e-mailformulier |
+| `box3.html` | Bestaande uitleg en interactieve rekentool |
+
+De persoonlijke profielen op ‘Over ons’ zijn overgenomen uit het door de gebruiker aangeleverde document `helder adviseurs.docx`. De eigen stem en ambities blijven behouden. Alleen de schrijfwijze van Helder Advies is gelijkgetrokken. Er zijn geen opleidingen, certificeringen, ervaring of resultaten bij verzonnen. De decoratieve initialen zijn geen portretfoto’s. Het oorspronkelijke document wordt niet als bestand gepubliceerd.
+
+Voorheen gedeelde homepage-links naar `#visie`, `#expertise`, `#werkwijze`, `#over-ons` en `#contact` verwijzen met JavaScript door naar de bijbehorende pagina. De gewone navigatie werkt ook zonder JavaScript. De bestaande box 3-rekenmethode, bronnen en download blijven beschikbaar.

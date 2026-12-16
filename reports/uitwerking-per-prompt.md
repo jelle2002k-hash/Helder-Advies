@@ -1,5 +1,7 @@
 # Helder Advies — uitwerking per prompt en controleverslag
 
+> Latere contactwijziging: de presentatie bevat geen woorden als “demo” of “fictief”. Het opgegeven adres is Helder@advies.nl. Het formulier toont een lokaal aanvraagoverzicht met bedanktekst en een mogelijkheid om gegevens aan te passen. Op verzoek van de maker wordt geen e-mail verstuurd. De beschrijving van het oude formulier hieronder is historisch.
+
 > Latere wijziging op verzoek van de maker: Huisfonds staat nu in het hoofdmenu, Klantreis in het extra menu. De labels zijn “Uw bescherming” en “Fiscale vermogenscheck”. Algemene onderwijsdisclaimers zijn van de website en uit de Word-conclusie verwijderd. De beschrijving en tests hieronder gaan over de eerdere oplevering.
 
 Uitvoering en broncontrole: **16 december 2026**. Dit verslag hoort bij de volledige websitebestanden in deze repository. De publicatie is het onderwijsconcept van Nils de Goede en Jelle Koenes.

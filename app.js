@@ -41,17 +41,29 @@ if (menuButton && mobileMenu) {
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
   const nameInput = contactForm.elements.namedItem('name');
+  const inputs = document.getElementById('contact-inputs');
+  const confirmation = document.getElementById('contact-confirmation');
   nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
   contactForm.addEventListener('submit', event => {
     event.preventDefault();
     const name = nameInput.value.trim();
-    nameInput.setCustomValidity(name ? '' : 'Vul een fictieve naam in.');
+    nameInput.setCustomValidity(name ? '' : 'Vul uw naam in.');
     if (!contactForm.reportValidity()) return;
-    const status = document.getElementById('form-status');
-    status.textContent = 'Demoaanvraag bekeken. Er is niets verzonden of opgeslagen. U heeft geen echte afspraak gemaakt.';
-    status.hidden = false;
+    const data = new FormData(contactForm);
+    document.getElementById('request-name').textContent = name;
+    document.getElementById('request-email').textContent = String(data.get('email')).trim();
+    document.getElementById('request-topic').textContent = String(data.get('topic'));
+    document.getElementById('request-message').textContent = String(data.get('message') || '').trim() || 'Geen aanvullende vraag ingevuld.';
+    inputs.hidden = true;
+    confirmation.hidden = false;
+    document.getElementById('confirmation-title').focus();
   });
-  document.getElementById('contact-inputs').disabled = false;
+  document.getElementById('edit-contact-request').addEventListener('click', () => {
+    confirmation.hidden = true;
+    inputs.hidden = false;
+    nameInput.focus();
+  });
+  inputs.disabled = false;
 }
 
 // Native disclosure menus retain keyboard support and close on Escape/outside click.

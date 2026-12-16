@@ -125,3 +125,7 @@ Lokaal bekijken: `python -m http.server 3000`. Controleer financiële berekening
 ## Navigatie en benamingen bijgewerkt
 
 Op verzoek staat Huisfonds nu in het hoofdmenu en Klantreis in het extra menu. De routes blijven gelijk. De labels zijn overal “Uw bescherming” en “Fiscale vermogenscheck”. De algemene teksten over de onderwijsstatus en het ontbreken van echte dienstverlening zijn verwijderd van de website en uit de Word-conclusie. Eerdere beschrijvingen van die banners hierboven en in het verslag per prompt beschrijven de vorige versie.
+
+## Contactpresentatie bijgewerkt
+
+De contactpagina gebruikt de gewone labels “Uw naam”, “E-mailadres” en “Kennismaking aanvragen”, met het door de maker opgegeven contactadres `Helder@advies.nl`. Na invullen verschijnt een lokaal overzicht met een bedanktekst; de gegevens kunnen worden aangepast. Er worden op verzoek geen e-mails verstuurd en geen formuliergegevens op een server opgeslagen. FAQ, privacy, contactverwijzingen en kennismakings-CTA’s zijn hiermee gelijkgetrokken. De nieuwe contactflow is gecontroleerd op invoervalidatie, veilige tekstweergave, toetsenbordfocus, aanpasbaarheid, afwezigheid van netwerkverzending en schermbreedtes van 320, 375, 768 en 1440 pixels.

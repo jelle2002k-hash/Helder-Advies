@@ -35,7 +35,7 @@ if (menuButton && mobileMenu) {
       if (hadFocus) menuButton.focus();
     }
   });
-  window.matchMedia('(min-width: 641px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
 }
 
 const contactForm = document.getElementById('contact-form');
@@ -44,25 +44,26 @@ if (contactForm) {
   nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
   contactForm.addEventListener('submit', event => {
     event.preventDefault();
-    const data = new FormData(contactForm);
-    const name = String(data.get('name') || '').trim();
-    nameInput.setCustomValidity(name ? '' : 'Vul uw naam in.');
+    const name = nameInput.value.trim();
+    nameInput.setCustomValidity(name ? '' : 'Vul een fictieve naam in.');
     if (!contactForm.reportValidity()) return;
-    const email = String(data.get('email') || '').trim();
-    const topic = String(data.get('topic') || 'Kennismaking');
-    const message = String(data.get('message') || '').trim();
-    const subject = 'Kennismaking Helder Advies — ' + topic;
-    const body = 'Beste Helder Advies,\n\nIk maak graag kennis en wil meer weten over ' + topic.toLowerCase() + '.\n\n'
-      + (message ? message + '\n\n' : '')
-      + 'Mijn naam: ' + name + '\nMijn e-mailadres: ' + email + '\n\nMet vriendelijke groet,\n' + name;
-    window.location.href = 'mailto:info@helderadvies.nl?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     const status = document.getElementById('form-status');
-    status.textContent = 'Verstuur het concept vanuit uw e-mailprogramma. Verschijnt er geen concept? Stuur uw bericht naar info@helderadvies.nl.';
+    status.textContent = 'Demoaanvraag bekeken. Er is niets verzonden of opgeslagen. U heeft geen echte afspraak gemaakt.';
     status.hidden = false;
   });
-  const inputs = document.getElementById('contact-inputs');
-  if (inputs) inputs.disabled = false;
+  document.getElementById('contact-inputs').disabled = false;
 }
+
+// Native disclosure menus retain keyboard support and close on Escape/outside click.
+const moreMenu = document.querySelector('.nav-more');
+if (moreMenu) {
+  document.addEventListener('click', event => { if (!moreMenu.contains(event.target)) moreMenu.open = false; });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && moreMenu.open) { moreMenu.open = false; moreMenu.querySelector('summary').focus(); }
+  });
+}
+// All legal phases stay visible without JS. On small screens they become compact disclosures.
+if (window.matchMedia('(max-width: 640px)').matches) document.querySelectorAll('.legal-phase').forEach(phase => { phase.open = false; });
 
 const year = document.getElementById('year');
 if (year) year.textContent = String(new Date().getFullYear());

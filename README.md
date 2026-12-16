@@ -113,3 +113,11 @@ De toevoeging is gecontroleerd met zeven browsercontrolegroepen, zonder resteren
 Het goedgekeurde thema gebruikt wijnrood `#7B2D3F`, warm champagne `#E7D5BD` en crème `#F7F3EC`. Champagne vervangt het eerdere saliegroen. De kleuren en afgeleide tinten staan centraal in `styles.css`. De bestaande componentnamen `--forest`, `--gold` en `--sage` blijven als aliassen bestaan; de `--sage`-varianten wijzen nu naar de overeenkomstige champagnekleuren. Wijnrood vormt de hoofdkleur voor titels en knoppen, champagne voor ondersteunende vlakken en crème voor de achtergrond. Donkere wijnvlakken gebruiken lichte tekst; champagnevlakken donkere tekst. Muted tekst en formulierlijnen gebruiken bijpassende warme bruintinten met voldoende contrast. De favicon en versies van de stylesheetverwijzingen sluiten aan op de wijziging.
 
 Het champagnethema is gecontroleerd op alle veertien pagina’s en twintig combinaties van pagina en schermbreedte (320, 375, 768, 900 en 1440 pixels). De controle vond geen contrastfouten voor zichtbare tekst op egale vlakken, horizontale overloop, ontbrekende bestanden of JavaScript-fouten. Ook het mobiele menu, toetsenbordfocus en de bestaande box 3-rekenuitkomsten zijn gecontroleerd.
+
+## Volledige uitwerking van de aanpassingsprompts — 16 december 2026
+
+De nieuwste aanpassingsprompts zijn verwerkt in de volledige statische website. Het oorspronkelijke wijnrode/champagne thema blijft behouden. Alle pagina’s maken de onderwijsstatus duidelijk. Nieuwe routes staan in het gedeelde menu; het contactformulier is een demo zonder verzending. Jelles oorspronkelijke profiel is exact behouden.
+
+Zie [het verslag per prompt, bronafwijkingen, testrapport en de eindchecklist](reports/uitwerking-per-prompt.md) voor de complete uitwerking en open inhoudelijke controlepunten. Dit verslag beschrijft de huidige versie en gaat vóór historische beschrijvingen hierboven. Tarieven worden per schijf berekend; `cost-engine.mjs` bevat de bevestigde berekening. De fiscale module is ongewijzigd; alleen de kosteninvoer en bijbehorende Box 3-casus/Word-download zijn aangepast.
+
+Lokaal bekijken: `python -m http.server 3000`. Controleer financiële berekeningen met `node --test tests/*.test.mjs`. De volledige bronbestanden worden vanuit `main` gepubliceerd via GitHub Pages; er is geen aparte bouwstap.

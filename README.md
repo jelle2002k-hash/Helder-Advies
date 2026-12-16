@@ -129,3 +129,7 @@ Op verzoek staat Huisfonds nu in het hoofdmenu en Klantreis in het extra menu. D
 ## Contactpresentatie bijgewerkt
 
 De contactpagina gebruikt de gewone labels “Uw naam”, “E-mailadres” en “Kennismaking aanvragen”, met het door de maker opgegeven contactadres `Helder@advies.nl`. Na invullen verschijnt een lokaal overzicht met een bedanktekst; de gegevens kunnen worden aangepast. Er worden op verzoek geen e-mails verstuurd en geen formuliergegevens op een server opgeslagen. FAQ, privacy, contactverwijzingen en kennismakings-CTA’s zijn hiermee gelijkgetrokken. De nieuwe contactflow is gecontroleerd op invoervalidatie, veilige tekstweergave, toetsenbordfocus, aanpasbaarheid, afwezigheid van netwerkverzending en schermbreedtes van 320, 375, 768 en 1440 pixels.
+
+## Portretten bij Over ons
+
+De later aangeleverde originele JPG’s staan compact bij de profielen: zwart overhemd bij Nils de Goede, lichtblauw overhemd bij Jelle Koenes. De afbeeldingen zijn 160 pixels breed op grotere schermen en 128 pixels op mobiel, met behoud van hun verhouding. Beide beelden hebben alt-teksten, vaste bronafmetingen en lazy loading. De profielteksten en persoonlijke gegevens zijn behouden. De beeldbestanden zijn onbewerkt overgenomen.

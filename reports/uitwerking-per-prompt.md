@@ -1,5 +1,7 @@
 # Helder Advies — uitwerking per prompt en controleverslag
 
+> Latere portretwijziging op verzoek van de makers: de aangeleverde foto met zwart overhemd staat bij Nils, de foto met lichtblauw overhemd bij Jelle. De compacte portretten vervangen de initialen; de profielteksten blijven behouden. De eerdere beschrijving “geen foto” hieronder hoort bij de oorspronkelijke prompts.
+
 > Latere contactwijziging: de presentatie bevat geen woorden als “demo” of “fictief”. Het opgegeven adres is Helder@advies.nl. Het formulier toont een lokaal aanvraagoverzicht met bedanktekst en een mogelijkheid om gegevens aan te passen. Op verzoek van de maker wordt geen e-mail verstuurd. De beschrijving van het oude formulier hieronder is historisch.
 
 > Latere wijziging op verzoek van de maker: Huisfonds staat nu in het hoofdmenu, Klantreis in het extra menu. De labels zijn “Uw bescherming” en “Fiscale vermogenscheck”. Algemene onderwijsdisclaimers zijn van de website en uit de Word-conclusie verwijderd. De beschrijving en tests hieronder gaan over de eerdere oplevering.

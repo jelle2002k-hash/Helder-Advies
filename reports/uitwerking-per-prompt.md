@@ -1,5 +1,7 @@
 # Helder Advies — uitwerking per prompt en controleverslag
 
+> Latere wijziging op verzoek van de maker: Huisfonds staat nu in het hoofdmenu, Klantreis in het extra menu. De labels zijn “Uw bescherming” en “Fiscale vermogenscheck”. Algemene onderwijsdisclaimers zijn van de website en uit de Word-conclusie verwijderd. De beschrijving en tests hieronder gaan over de eerdere oplevering.
+
 Uitvoering en broncontrole: **16 december 2026**. Dit verslag hoort bij de volledige websitebestanden in deze repository. De publicatie is het onderwijsconcept van Nils de Goede en Jelle Koenes.
 
 ## Gebruikte versies en bevestigingen

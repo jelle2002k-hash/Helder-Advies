@@ -121,3 +121,7 @@ De nieuwste aanpassingsprompts zijn verwerkt in de volledige statische website. 
 Zie [het verslag per prompt, bronafwijkingen, testrapport en de eindchecklist](reports/uitwerking-per-prompt.md) voor de complete uitwerking en open inhoudelijke controlepunten. Dit verslag beschrijft de huidige versie en gaat vóór historische beschrijvingen hierboven. Tarieven worden per schijf berekend; `cost-engine.mjs` bevat de bevestigde berekening. De fiscale module is ongewijzigd; alleen de kosteninvoer en bijbehorende Box 3-casus/Word-download zijn aangepast.
 
 Lokaal bekijken: `python -m http.server 3000`. Controleer financiële berekeningen met `node --test tests/*.test.mjs`. De volledige bronbestanden worden vanuit `main` gepubliceerd via GitHub Pages; er is geen aparte bouwstap.
+
+## Navigatie en benamingen bijgewerkt
+
+Op verzoek staat Huisfonds nu in het hoofdmenu en Klantreis in het extra menu. De routes blijven gelijk. De labels zijn overal “Uw bescherming” en “Fiscale vermogenscheck”. De algemene teksten over de onderwijsstatus en het ontbreken van echte dienstverlening zijn verwijderd van de website en uit de Word-conclusie. Eerdere beschrijvingen van die banners hierboven en in het verslag per prompt beschrijven de vorige versie.
